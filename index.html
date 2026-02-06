@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elle Troeger — Designer & Researcher</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #FAFAF7;
+            --color-text: #2C2C2C;
+            --color-text-light: #5A5A5A;
+            --color-accent: #3D6B59;
+            --color-accent-light: #EDF3F0;
+            --color-accent-warm: #A67C52;
+            --color-border: #E2DED6;
+            --color-card-bg: #FFFFFF;
+            --font-display: 'DM Serif Display', Georgia, serif;
+            --font-body: 'Source Sans 3', -apple-system, sans-serif;
+            --max-width: 1080px;
+            --spacing-xl: 6rem;
+            --spacing-lg: 3rem;
+            --spacing-md: 1.5rem;
+            --spacing-sm: 0.75rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            font-size: 17px;
+            line-height: 1.7;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ---- NAV ---- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(250, 250, 247, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        nav .nav-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            color: var(--color-text);
+            text-decoration: none;
+            letter-spacing: -0.01em;
+        }
+
+        nav .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav .nav-links a {
+            text-decoration: none;
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        nav .nav-links a:hover {
+            color: var(--color-accent);
+        }
+
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .dropdown-trigger {
+            cursor: pointer;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 0.5rem);
+            right: 0;
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            min-width: 260px;
+            z-index: 200;
+            overflow: hidden;
+        }
+
+        .nav-dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1rem;
+            font-size: 0.85rem !important;
+            font-weight: 500 !important;
+            letter-spacing: 0 !important;
+            text-transform: none !important;
+            color: var(--color-text) !important;
+            text-decoration: none;
+            transition: background 0.15s;
+        }
+
+        .dropdown-menu a:hover {
+            background: var(--color-accent-light);
+            color: var(--color-accent) !important;
+        }
+
+        .dropdown-menu a + a {
+            border-top: 1px solid var(--color-border);
+        }
+
+        /* ---- HERO ---- */
+        .hero {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 10rem 2rem var(--spacing-xl);
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-family: var(--font-display);
+            font-size: 3.2rem;
+            line-height: 1.15;
+            color: var(--color-text);
+            margin-bottom: var(--spacing-md);
+            letter-spacing: -0.02em;
+        }
+
+        .hero-text h1 em {
+            color: var(--color-accent);
+            font-style: italic;
+        }
+
+        .hero-text .tagline {
+            font-size: 1.15rem;
+            color: var(--color-text-light);
+            line-height: 1.7;
+            margin-bottom: var(--spacing-lg);
+            max-width: 540px;
+        }
+
+        .hero-photo {
+            position: relative;
+        }
+
+        .hero-photo img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 4px;
+            filter: grayscale(10%);
+        }
+
+        .hero-photo::after {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: -12px;
+            bottom: -12px;
+            border: 2px solid var(--color-accent);
+            border-radius: 4px;
+            z-index: -1;
+        }
+
+        /* ---- SECTION STYLES ---- */
+        section {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 2rem var(--spacing-xl);
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: var(--spacing-md);
+        }
+
+        /* ---- ABOUT ---- */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .about-content h2 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            line-height: 1.3;
+            margin-bottom: var(--spacing-md);
+            letter-spacing: -0.01em;
+        }
+
+        .about-content p {
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+        }
+
+        .values-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            padding-top: 0.5rem;
+        }
+
+        .values-list li {
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--color-text-light);
+        }
+
+        .values-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.55em;
+            width: 8px;
+            height: 2px;
+            background: var(--color-accent);
+        }
+
+        .values-list li strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* ---- DIVIDER ---- */
+        .divider {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .divider hr {
+            border: none;
+            height: 1px;
+            background: var(--color-border);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        /* ---- CASE STUDIES ---- */
+        .case-studies-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .case-card {
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            padding: 2.5rem;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .case-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+        }
+
+        .case-card .card-tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .case-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            line-height: 1.3;
+            margin-bottom: 0.75rem;
+        }
+
+        .case-card p {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+            flex-grow: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .skill-tag {
+            font-size: 0.72rem;
+            font-weight: 500;
+            padding: 0.25rem 0.65rem;
+            border-radius: 100px;
+            background: var(--color-accent-light);
+            color: var(--color-accent);
+            letter-spacing: 0.02em;
+        }
+
+        .case-card .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--color-accent);
+            margin-top: 1rem;
+        }
+
+        .case-card .read-more::after {
+            content: '→';
+            transition: transform 0.2s;
+        }
+
+        .case-card:hover .read-more::after {
+            transform: translateX(4px);
+        }
+
+        /* ---- CONTACT ---- */
+        .contact {
+            text-align: center;
+            padding-bottom: 6rem;
+        }
+
+        .contact h2 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .contact p {
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .resume-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            max-width: 560px;
+            margin: 0 auto var(--spacing-lg);
+        }
+
+        .resume-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--color-card-bg);
+            border: 1.5px solid var(--color-border);
+            border-radius: 6px;
+            text-decoration: none;
+            transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+        }
+
+        .resume-card:hover {
+            border-color: var(--color-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        }
+
+        .resume-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .resume-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 0.35rem;
+        }
+
+        .resume-desc {
+            font-size: 0.78rem;
+            color: var(--color-text-light);
+            line-height: 1.5;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .contact-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-accent);
+            text-decoration: none;
+            padding: 0.6rem 1.5rem;
+            border: 1.5px solid var(--color-accent);
+            border-radius: 4px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .contact-links a:hover {
+            background: var(--color-accent);
+            color: white;
+        }
+
+        /* ---- FOOTER ---- */
+        footer {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            font-size: 0.8rem;
+            color: var(--color-text-light);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .footer-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            font-size: 0.8rem;
+            color: var(--color-text-light);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-accent);
+        }
+
+        /* ---- RESPONSIVE ---- */
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 7rem;
+                gap: 2rem;
+            }
+
+            .hero-photo {
+                order: -1;
+                max-width: 280px;
+            }
+
+            .hero-photo img {
+                height: 300px;
+            }
+
+            .hero-text h1 {
+                font-size: 2.4rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .case-studies-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav .nav-links {
+                gap: 1.25rem;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .contact-links {
+                flex-wrap: wrap;
+            }
+
+            .resume-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">Elle</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#work">Work</a></li>
+                <li class="nav-dropdown">
+                    <a href="#contact" class="dropdown-trigger">Resume ▾</a>
+                    <div class="dropdown-menu">
+                        <a href="resume-ux-research.pdf" target="_blank">📄 UX Research & Accessible Design</a>
+                        <a href="resume-3d-spatial.pdf" target="_blank">📄 3D Modeling & Spatial Design</a>
+                    </div>
+                </li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>I design for friction<br>because I've <em>lived</em> it.</h1>
+            <p class="tagline">
+                Designer and researcher working at the intersection of spatial design and human experience. 
+                I find the truths hidden in how people navigate systems — physical, digital, and social — 
+                and turn those insights into recommendations that change how decisions get made.
+            </p>
+            <div class="contact-links">
+                <a href="#work">View my work</a>
+                <a href="#contact">Get in touch</a>
+            </div>
+        </div>
+        <div class="hero-photo">
+            <!-- Replace src with your headshot -->
+            <img src="headshot.jpg" alt="Elle Troeger — Designer and Researcher">
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <div class="divider"><hr></div>
+    <section id="about">
+        <p class="section-label">About</p>
+        <div class="about-content">
+            <div>
+                <h2>Truth-seeking through research. Empathy through experience.</h2>
+                <p>
+                    I've spent my career working at every scale of designed experience — from building 
+                    facades modeled in Rhino3D to ethnographic research on how people navigate cities. 
+                    What connects all of it is a commitment to understanding <em>why</em> friction exists 
+                    and what to do about it.
+                </p>
+                <p>
+                    I'm currently completing my MS in Human Factors in Information Design at Bentley University, 
+                    where I pair rigorous research methods with the kind of spatial thinking that comes from 
+                    years of solving real-world design problems under real-world constraints. 
+                </p>
+                <p>
+                    My goal is always the same: synthesize complex, in-depth insights into usable 
+                    recommendations that impact the choices companies make.
+                </p>
+                <p>
+                    Outside of research, I've hosted <a href="https://www.mixcloud.com/radioninja/" target="_blank" style="color: var(--color-accent); text-decoration: none; border-bottom: 1px solid var(--color-accent);">Radio Ninja</a>, 
+                    an electronic music show on WMBR Cambridge, for 23 years — a weekly practice in 
+                    curation, live production, and showing up for a community that counts on you.
+                </p>
+            </div>
+            <div>
+                <ul class="values-list">
+                    <li><strong>Truth-seeking through research</strong> — Friction points exist for a reason. I find the reason.</li>
+                    <li><strong>Lived experience as a lens</strong> — Extensive professional life across construction, 3D design, project coordination, and human factors research.</li>
+                    <li><strong>Helping real people</strong> — Not abstract "users," but humans navigating systems that weren't built for them.</li>
+                    <li><strong>Ethical technology</strong> — Informed by a deep concern for how designed systems shape behavior, addiction, equity, and access.</li>
+                    <li><strong>Spatial thinking at every scale</strong> — From building envelopes to urban wayfinding to digital interfaces.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASE STUDIES -->
+    <div class="divider"><hr></div>
+    <section id="work">
+        <p class="section-label">Selected Work</p>
+        <div class="case-studies-grid">
+
+            <!-- CASE STUDY 1: Field Methods -->
+            <a href="case-field-methods.html" class="case-card">
+                <span class="card-tag">UX Research</span>
+                <h3>Trust & In-Home Healthcare: Exploratory Research for Care AXL</h3>
+                <p>
+                    Solo research project for a real client — 5 semi-structured interviews, 
+                    $0 budget, one month. Developed personas, mapped trust dynamics, and 
+                    delivered actionable recommendations for a new healthcare service model.
+                </p>
+                <div class="skill-tags">
+                    <span class="skill-tag">Semi-Structured Interviews</span>
+                    <span class="skill-tag">Persona Development</span>
+                    <span class="skill-tag">Research Planning</span>
+                    <span class="skill-tag">Qualitative Analysis</span>
+                    <span class="skill-tag">Participant Recruitment</span>
+                    <span class="skill-tag">Stakeholder Presentation</span>
+                </div>
+                <span class="read-more">Read case study</span>
+            </a>
+
+            <!-- CASE STUDY 2: Wicked Problem (Coming Soon) -->
+            <div class="case-card" style="opacity: 0.55; pointer-events: none;">
+                <span class="card-tag">Systems Thinking</span>
+                <h3>Mapping a Wicked Problem: Substance Use Disorder</h3>
+                <p>
+                    Group project applying systems thinking to understand the complexity 
+                    of substance use disorder services and help a small business better 
+                    serve its community.
+                </p>
+                <div class="skill-tags">
+                    <span class="skill-tag">Systems Mapping</span>
+                    <span class="skill-tag">Wicked Problems</span>
+                    <span class="skill-tag">Community-Centered</span>
+                    <span class="skill-tag">Stakeholder Ecosystem</span>
+                </div>
+                <span class="read-more">Coming soon</span>
+            </div>
+
+            <!-- CASE STUDY 3: Workshop (Coming Soon) -->
+            <div class="case-card" style="opacity: 0.55; pointer-events: none;">
+                <span class="card-tag">Facilitation Design</span>
+                <h3>Designing an Innovation Alignment Workshop</h3>
+                <p>
+                    Designed a structured workshop to help cross-functional teams 
+                    align on innovation priorities and identify opportunities for 
+                    strategic change.
+                </p>
+                <div class="skill-tags">
+                    <span class="skill-tag">Workshop Design</span>
+                    <span class="skill-tag">Innovation Strategy</span>
+                    <span class="skill-tag">Facilitation</span>
+                </div>
+                <span class="read-more">Coming soon</span>
+            </div>
+
+            <!-- CASE STUDY 4: Ethnography (Coming Soon) -->
+            <div class="case-card" style="opacity: 0.55; pointer-events: none;">
+                <span class="card-tag">Ethnography</span>
+                <h3>Scooterbois: Multimodal Urban Wayfinding</h3>
+                <p>
+                    Ethnographic observation at South Station, Boston — studying how 
+                    people navigate multimodal transit systems and the friction points 
+                    in urban wayfinding.
+                </p>
+                <div class="skill-tags">
+                    <span class="skill-tag">Ethnographic Observation</span>
+                    <span class="skill-tag">Field Research</span>
+                    <span class="skill-tag">Wayfinding</span>
+                    <span class="skill-tag">Spatial Analysis</span>
+                </div>
+                <span class="read-more">Coming soon</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <div class="divider"><hr></div>
+    <section id="contact" class="contact">
+        <h2>Let's connect</h2>
+        <p>I'm currently open to UX research, human factors, and design research roles.</p>
+
+        <div class="resume-options">
+            <a href="resume-ux-research.pdf" target="_blank" class="resume-card">
+                <span class="resume-icon">📄</span>
+                <span class="resume-label">UX Research & Accessible Design</span>
+                <span class="resume-desc">Mission-driven goals, accessibility, human-centered research methods</span>
+            </a>
+            <a href="resume-3d-spatial.pdf" target="_blank" class="resume-card">
+                <span class="resume-icon">📄</span>
+                <span class="resume-label">3D Modeling & Spatial Design</span>
+                <span class="resume-desc">Rhino3D, AutoCAD, facade design, spatial problem-solving</span>
+            </a>
+        </div>
+
+        <div class="contact-links">
+            <a href="mailto:elletroeger@gmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/elletroeger/" target="_blank">LinkedIn</a>
+            <a href="https://www.mixcloud.com/radioninja/" target="_blank">Mixcloud</a>
+            <a href="https://x.com/DragonDropsUX" target="_blank">𝕏 @DragonDropsUX</a>
+            <a href="https://bsky.app/profile/dragondrops.bsky.social" target="_blank">Bluesky</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <p>&copy; 2025 Elle Troeger. Built with care.</p>
+            <div class="footer-links">
+                <a href="https://www.linkedin.com/in/elletroeger/" target="_blank" aria-label="LinkedIn">LinkedIn</a>
+                <a href="https://www.mixcloud.com/radioninja/" target="_blank" aria-label="Radio Ninja on Mixcloud">Radio Ninja</a>
+                <a href="https://x.com/DragonDropsUX" target="_blank" aria-label="X / Twitter">🐉 DragonDropsUX</a>
+                <a href="https://bsky.app/profile/dragondrops.bsky.social" target="_blank" aria-label="Bluesky">Bluesky</a>
+                <a href="mailto:elletroeger@gmail.com" aria-label="Email">Email</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

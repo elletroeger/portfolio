@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trust & In-Home Healthcare: Care AXL — Elle Troeger</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #FAFAF7;
+            --color-text: #2C2C2C;
+            --color-text-light: #5A5A5A;
+            --color-accent: #3D6B59;
+            --color-accent-light: #EDF3F0;
+            --color-accent-warm: #A67C52;
+            --color-border: #E2DED6;
+            --color-card-bg: #FFFFFF;
+            --font-display: 'DM Serif Display', Georgia, serif;
+            --font-body: 'Source Sans 3', -apple-system, sans-serif;
+            --max-width: 780px;
+            --spacing-xl: 4rem;
+            --spacing-lg: 2.5rem;
+            --spacing-md: 1.5rem;
+            --spacing-sm: 0.75rem;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            font-size: 17px;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ---- NAV ---- */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            background: rgba(250, 250, 247, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        nav .nav-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            color: var(--color-text);
+            text-decoration: none;
+        }
+
+        nav .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav .nav-links a {
+            text-decoration: none;
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        nav .nav-links a:hover { color: var(--color-accent); }
+
+        /* ---- CASE STUDY HEADER ---- */
+        .case-header {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 8rem 2rem var(--spacing-lg);
+        }
+
+        .case-header .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--color-accent);
+            text-decoration: none;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .case-header .back-link::before { content: '←'; }
+
+        .case-header h1 {
+            font-family: var(--font-display);
+            font-size: 2.6rem;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .case-header .subtitle {
+            font-size: 1.1rem;
+            color: var(--color-text-light);
+            max-width: 640px;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        /* ---- SKILLS BAR ---- */
+        .skills-bar {
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            padding: 1.5rem 2rem;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .skills-bar .bar-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: 0.75rem;
+        }
+
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+        .skill-tag {
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.3rem 0.75rem;
+            border-radius: 100px;
+            background: var(--color-accent-light);
+            color: var(--color-accent);
+        }
+
+        /* ---- METADATA ROW ---- */
+        .meta-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .meta-item .meta-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: 0.25rem;
+        }
+
+        .meta-item .meta-value { font-size: 0.95rem; color: var(--color-text); }
+
+        /* ---- CASE STUDY CONTENT ---- */
+        .case-content {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .case-section { margin-bottom: var(--spacing-xl); }
+
+        .case-section h2 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            margin-bottom: var(--spacing-md);
+            letter-spacing: -0.01em;
+        }
+
+        .case-section h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .case-section p {
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+        }
+
+        .case-section p strong { color: var(--color-text); font-weight: 600; }
+
+        /* Callout */
+        .callout {
+            background: var(--color-accent-light);
+            border-left: 3px solid var(--color-accent);
+            padding: 1.25rem 1.5rem;
+            border-radius: 0 6px 6px 0;
+            margin: 1.5rem 0;
+        }
+
+        .callout p { color: var(--color-text); margin-bottom: 0; font-size: 0.95rem; }
+        .callout p + p { margin-top: 0.75rem; }
+
+        /* Process steps */
+        .process-step {
+            display: flex;
+            gap: 1.25rem;
+            margin: 1.5rem 0;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            width: 36px; height: 36px; min-width: 36px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            color: white;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; font-weight: 600;
+            margin-top: 0.15rem;
+        }
+
+        .step-content h3 { margin-top: 0; }
+
+        /* Persona cards */
+        .persona-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .persona-card {
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .persona-card h3 {
+            margin-top: 0;
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+        }
+
+        .persona-card .persona-belief {
+            font-size: 0.85rem;
+            font-style: italic;
+            color: var(--color-accent);
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .persona-card p { font-size: 0.9rem; }
+
+        /* Trust model */
+        .trust-model {
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .trust-model h3 { margin-top: 0; color: var(--color-accent); }
+
+        .trust-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .trust-col h4 {
+            font-size: 0.8rem; font-weight: 600;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .trust-col.move-in h4 { color: var(--color-accent); }
+        .trust-col.move-out h4 { color: var(--color-accent-warm); }
+        .trust-col p { font-size: 0.9rem; margin-bottom: 0.5rem; }
+
+        /* Findings table */
+        .findings-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        .findings-table th {
+            text-align: left;
+            font-size: 0.72rem; font-weight: 600;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            color: var(--color-accent);
+            padding: 0.75rem 1rem;
+            border-bottom: 2px solid var(--color-accent);
+        }
+
+        .findings-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--color-border);
+            font-size: 0.9rem;
+            vertical-align: top;
+            color: var(--color-text-light);
+        }
+
+        .findings-table td:first-child {
+            font-weight: 600;
+            color: var(--color-text);
+            width: 35%;
+        }
+
+        /* Constraints grid */
+        .constraints-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .constraint-item {
+            text-align: center;
+            padding: 1.25rem 0.75rem;
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+        }
+
+        .constraint-number {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--color-accent);
+            line-height: 1;
+            margin-bottom: 0.4rem;
+        }
+
+        .constraint-label {
+            font-size: 0.78rem; font-weight: 500;
+            color: var(--color-text-light);
+        }
+
+        /* Journey map */
+        .journey-map {
+            background: var(--color-card-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+        }
+
+        .journey-steps {
+            display: flex;
+            gap: 0;
+            min-width: 700px;
+        }
+
+        .journey-step {
+            flex: 1;
+            padding: 0.75rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .journey-step::after {
+            content: '→';
+            position: absolute;
+            right: -0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-border);
+            font-size: 1.2rem;
+        }
+
+        .journey-step:last-child::after { display: none; }
+
+        .journey-emoji { font-size: 1.4rem; margin-bottom: 0.25rem; }
+
+        .journey-label {
+            font-size: 0.75rem; font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 0.25rem;
+        }
+
+        .journey-detail {
+            font-size: 0.7rem;
+            color: var(--color-text-light);
+            line-height: 1.4;
+        }
+
+        /* Next case link */
+        .next-case {
+            max-width: var(--max-width);
+            margin: var(--spacing-xl) auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .next-case .section-label {
+            font-size: 0.72rem; font-weight: 600;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .next-case a {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--color-text);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .next-case a:hover { color: var(--color-accent); }
+
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--color-border);
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+        }
+
+        @media (max-width: 700px) {
+            .case-header h1 { font-size: 1.8rem; }
+            .meta-row { grid-template-columns: repeat(2, 1fr); }
+            .persona-grid { grid-template-columns: 1fr; }
+            .trust-columns { grid-template-columns: 1fr; }
+            .constraints-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">Elle</a>
+            <ul class="nav-links">
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#work">Work</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- CASE STUDY HEADER -->
+    <div class="case-header">
+        <a href="index.html#work" class="back-link">Back to all work</a>
+        <h1>Trust & In-Home Healthcare: Exploratory Research for Care AXL</h1>
+        <p class="subtitle">
+            How do patients define their circle of trust — and what does that mean 
+            for a healthcare service that enters their home? Solo exploratory research 
+            under real constraints, with findings that reshaped the client's understanding 
+            of their own product.
+        </p>
+
+        <!-- SKILLS BAR -->
+        <div class="skills-bar">
+            <p class="bar-label">Skills demonstrated in this case study</p>
+            <div class="skill-tags">
+                <span class="skill-tag">Research Question Development</span>
+                <span class="skill-tag">Semi-Structured Interviews</span>
+                <span class="skill-tag">Dyad Interviews</span>
+                <span class="skill-tag">Persona Development</span>
+                <span class="skill-tag">Qualitative Analysis</span>
+                <span class="skill-tag">Participant Recruitment</span>
+                <span class="skill-tag">Protocol Design</span>
+                <span class="skill-tag">Card Sorting Activity</span>
+                <span class="skill-tag">Journey Mapping</span>
+                <span class="skill-tag">Stakeholder Presentation</span>
+                <span class="skill-tag">Research Under Constraints</span>
+            </div>
+        </div>
+
+        <!-- METADATA -->
+        <div class="meta-row">
+            <div class="meta-item">
+                <p class="meta-label">Context</p>
+                <p class="meta-value">HF780 Field Methods — Bentley University</p>
+            </div>
+            <div class="meta-item">
+                <p class="meta-label">Client</p>
+                <p class="meta-value">Care AXL (In-Home Healthcare)</p>
+            </div>
+            <div class="meta-item">
+                <p class="meta-label">Timeline</p>
+                <p class="meta-value">~4 weeks, Spring 2025</p>
+            </div>
+            <div class="meta-item">
+                <p class="meta-label">My Role</p>
+                <p class="meta-value">Solo researcher — end to end</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CASE STUDY BODY -->
+    <div class="case-content">
+
+        <!-- THE CHALLENGE -->
+        <div class="case-section">
+            <h2>The Challenge</h2>
+            <p>
+                Care AXL is developing an in-home healthcare service. They needed to understand 
+                how potential patients think about trust, quality, and logistics when healthcare 
+                moves from a clinical setting into their living room. The core challenge: most people 
+                have never experienced in-home healthcare, so their perceptions are shaped entirely 
+                by assumptions and prior clinical experiences.
+            </p>
+            <p>
+                I designed and conducted this exploratory study as a solo researcher to surface 
+                the foundational attitudes that would shape adoption of a new service model.
+            </p>
+
+            <div class="callout">
+                <p><strong>Research Question 1:</strong> How do patients define their circle of trust in the context of home healthcare?</p>
+                <p><strong>Research Question 2:</strong> What are perceived elements of positive and negative healthcare experiences in the home?</p>
+                <p><strong>Research Question 3:</strong> What are patient scheduling preferences when scheduling perceived in-home healthcare?</p>
+            </div>
+
+            <p>
+                This study sits in the <strong>exploratory quadrant</strong> — the questions are 
+                about people within the context of home healthcare. The goal was to reveal insights 
+                about potential users, not to evaluate an existing offering.
+            </p>
+        </div>
+
+        <!-- CONSTRAINTS -->
+        <div class="case-section">
+            <h2>Real-World Constraints</h2>
+            <p>
+                This project operated under the kind of constraints that test whether a researcher 
+                can produce meaningful work without ideal conditions. Every methodological decision 
+                was shaped by these realities.
+            </p>
+
+            <div class="constraints-grid">
+                <div class="constraint-item">
+                    <div class="constraint-number">$0</div>
+                    <div class="constraint-label">Research budget</div>
+                </div>
+                <div class="constraint-item">
+                    <div class="constraint-number">4</div>
+                    <div class="constraint-label">Weeks total</div>
+                </div>
+                <div class="constraint-item">
+                    <div class="constraint-number">1</div>
+                    <div class="constraint-label">Researcher</div>
+                </div>
+                <div class="constraint-item">
+                    <div class="constraint-number">5</div>
+                    <div class="constraint-label">Participants</div>
+                </div>
+            </div>
+
+            <p>
+                With no budget, no recruitment support, and no second pair of eyes in the room, 
+                I relied on friends-and-family recruitment, asynchronous note-taking via Otter.ai 
+                transcription, and a deliberate protocol design that would maximize the depth of 
+                each session.
+            </p>
+        </div>
+
+        <!-- SAMPLE -->
+        <div class="case-section">
+            <h2>Sample: Ideal vs. Actual</h2>
+            <p>
+                A critical part of rigorous research is being transparent about who you couldn't reach 
+                and what that costs your findings. I documented the gap between my ideal and actual 
+                sample — not to apologize, but because understanding limitations is how you scope 
+                your confidence in results.
+            </p>
+            <p>
+                <strong>Ideal sample:</strong> People who schedule their own in-home healthcare 
+                appointments, from diverse demographic backgrounds, including remote settings 
+                more than an hour from a doctor's office.
+            </p>
+            <p>
+                <strong>Actual sample:</strong> Five participants, ages 35–78, who schedule routine 
+                healthcare appointments (not specifically in-home). Predominantly one race, all 
+                within an hour of their doctor's office. Recruited from my personal network.
+            </p>
+            <p>
+                <strong>What was lost:</strong> Direct experience with in-home healthcare scheduling. 
+                Geographic and demographic diversity. What was preserved: genuine attitudes toward 
+                trust, real scheduling pain points, and the ability to perceive what in-home care 
+                might look like in their lives.
+            </p>
+        </div>
+
+        <!-- THE APPROACH -->
+        <div class="case-section">
+            <h2>The Approach</h2>
+            <p>
+                I chose <strong>semi-structured interviews with an embedded card sorting activity</strong> 
+                because the research questions required depth of personal narrative — not breadth 
+                of data points. Trust is built from lived experience, and the only way to understand 
+                someone's trust rubric is to listen to them tell their story.
+            </p>
+
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Protocol Design</h3>
+                    <p>
+                        I designed a three-topic discussion guide that moved participants from broad 
+                        trust concepts toward healthcare-specific scenarios. The protocol opened with 
+                        a general trust exploration ("Name four adjectives that describe something 
+                        trustworthy"), moved through healthcare trust dynamics, and closed with 
+                        scheduling preferences. Each session was 60 minutes with optional extension 
+                        to 90.
+                    </p>
+                </div>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Card Sorting Activity</h3>
+                    <p>
+                        Mid-interview, participants sorted profession cards (food delivery driver, 
+                        electrician, plumber, cleaner, babysitter, Uber driver) by the amount of 
+                        trust required for each to do their job in the participant's home. This 
+                        activity was conducted via FigJam for remote sessions and physical cards 
+                        for in-person interviews. It served as both a generative exercise and a 
+                        bridge to discussing healthcare providers entering the home.
+                    </p>
+                </div>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Mixed Format Interviews</h3>
+                    <p>
+                        Three participants were interviewed remotely (Zoom + Otter.ai); two were 
+                        interviewed in person. Two sessions were conducted as dyads — pairs who 
+                        could build on each other's responses — and three as individual interviews. 
+                        This wasn't planned as a methodological choice; it was a constraint adaptation 
+                        that turned out to enrich the data.
+                    </p>
+                </div>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Analysis & Synthesis</h3>
+                    <p>
+                        With no synchronous note-taker, I relied on recorded transcriptions and 
+                        conducted thematic analysis across all five sessions. Patterns emerged around 
+                        trust dynamics, scheduling emotions, and assumptions about quality — which 
+                        I synthesized into personas, a trust model, a patient journey map, and 
+                        actionable recommendations for Care AXL.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PERSONAS -->
+        <div class="case-section">
+            <h2>Personas: Two Trust Archetypes</h2>
+            <p>
+                Analysis revealed that participants' attitudes toward healthcare trust clustered 
+                around a central axis: <strong>their assumptions about why doctors practice medicine</strong>. 
+                This shaped everything downstream — how they vetted new providers, how they 
+                responded to unexpected changes, and how they felt about healthcare entering their home.
+            </p>
+
+            <div class="persona-grid">
+                <div class="persona-card">
+                    <h3>The Utopian</h3>
+                    <span class="persona-belief">"I trust people right off the bat."</span>
+                    <p>
+                        Believes doctors enter medicine motivated by a desire to help. Open to new 
+                        experiences but relies heavily on their inner circle for advocacy. Vulnerable 
+                        when separated from trusted loved ones during care. Avoids rescheduling 
+                        appointments because they worry it will cause conflict.
+                    </p>
+                </div>
+                <div class="persona-card">
+                    <h3>The Skeptic</h3>
+                    <span class="persona-belief">"Trust is okay, but never without verification."</span>
+                    <p>
+                        Believes some doctors are motivated by expected income. Researches peer-reviewed 
+                        literature before appointments. Sets a high bar for new providers. An excellent 
+                        self-advocate, but sometimes overthinks and swaps out a doctor who is actually 
+                        a good match. Views rescheduling as self-advocacy.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRUST MODEL -->
+        <div class="case-section">
+            <h2>Key Finding: Trust Is a Moving Target</h2>
+            <p>
+                Every participant described trust as layered and dynamic — not a binary state. 
+                Their circles of trust had concentric rings, from an innermost core of family and 
+                loved ones outward to new or unverified relationships. Providers moved in and out 
+                of these rings based on specific behaviors.
+            </p>
+
+            <div class="callout">
+                <p>
+                    <strong>Participant definition of trust:</strong> "You have an expectation that 
+                    you can rely on an outcome, and you have a high degree of certainty about 
+                    that expectation."
+                </p>
+            </div>
+
+            <div class="trust-model">
+                <h3>What Moves Providers Into and Out of the Circle of Trust</h3>
+                <div class="trust-columns">
+                    <div class="trust-col move-in">
+                        <h4>Moves Trust In</h4>
+                        <p><strong>Recommendations</strong> from trusted contacts — friends, family, or favorite providers</p>
+                        <p><strong>Longstanding relationships</strong> with consistent, positive interactions over time</p>
+                        <p><strong>Presence of a patient advocate</strong> during care, especially during in-home visits or emergencies</p>
+                        <p><strong>Personality fit and authenticity</strong> — calm demeanor when confronted, transparency in communication</p>
+                    </div>
+                    <div class="trust-col move-out">
+                        <h4>Erodes Trust</h4>
+                        <p><strong>Violation of expectations</strong> — when behavior doesn't match the patient's mental model</p>
+                        <p><strong>Dismissiveness or defensiveness</strong> — evasive responses when questioned</p>
+                        <p><strong>Separation from closest advocate</strong> during care (emergency C-sections, childhood hospitalization)</p>
+                        <p><strong>Feeling like "just a number"</strong> in larger systems or rotating care environments</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- THEMATIC FINDINGS -->
+        <div class="case-section">
+            <h2>Major Themes</h2>
+
+            <h3>1. Everyone Has Their Own Trust Rubric</h3>
+            <p>
+                Circles of trust are layered and dynamic. The patient's most trusted advocates 
+                are sometimes a key touchstone for providing optimal care. Movement into and 
+                out of the circle of trust is directly proportional to the extremity of the 
+                experience — positive or negative.
+            </p>
+
+            <h3>2. Assumptions About Provider Motivation Shape Everything</h3>
+            <p>
+                Some participants assumed care quality would drop in home settings, thinking 
+                top-tier professionals wouldn't travel between houses. Others trusted by default, 
+                assuming doctors enter the field to help people. This single assumption — why 
+                does my doctor do this job — colored every subsequent attitude toward in-home care.
+            </p>
+
+            <h3>3. Scheduling Is Emotional, Not Just Logistical</h3>
+            <p>
+                Patients reported stress around feeling like a burden, needing to advocate 
+                for themselves, and juggling scheduling with insurance constraints. Some 
+                viewed rescheduling as self-advocacy; others avoided it to prevent conflict. 
+                One participant described spending 2–3 hours per week calling insurance companies 
+                to determine coverage.
+            </p>
+
+            <h3>4. In-Home Care Presents Both Promise and Concern</h3>
+            <p>
+                Participants were enthusiastic about the comfort and reduced travel of in-home care, 
+                but surfaced significant concerns: perceived lower-tier care, space limitations, 
+                emergency preparedness fears, and coordination worries across their care team. 
+                Some Utopians framed in-home care as an accommodation for people with mobility 
+                limitations — not something for them.
+            </p>
+
+            <h3>5. The Patient Scheduling Journey Is Painful</h3>
+            <p>
+                Across all participants, a consistent journey emerged: a straightforward doctor 
+                visit ends with orders for follow-up care, but the scheduling process devolves into 
+                weeks of waiting, missed calls, self-directed confusion, and the real risk of patients 
+                abandoning care entirely. Each failed cycle increases abandonment risk.
+            </p>
+        </div>
+
+        <!-- JOURNEY MAP -->
+        <div class="case-section">
+            <h2>Patient Scheduling Journey</h2>
+            <p>
+                This journey map synthesizes the scheduling experience described across all five 
+                participants. The emotional arc — from straightforward expectations to confusion 
+                and resilience — was remarkably consistent.
+            </p>
+
+            <div class="journey-map">
+                <div class="journey-steps">
+                    <div class="journey-step">
+                        <div class="journey-emoji">🩺</div>
+                        <div class="journey-label">Doctor Visit</div>
+                        <div class="journey-detail">Straightforward goals: specialist, imaging, bloodwork</div>
+                    </div>
+                    <div class="journey-step">
+                        <div class="journey-emoji">😐</div>
+                        <div class="journey-label">Front Desk</div>
+                        <div class="journey-detail">Scheduler can only book imaging. Specialist "will call you."</div>
+                    </div>
+                    <div class="journey-step">
+                        <div class="journey-emoji">😟</div>
+                        <div class="journey-label">No Instructions</div>
+                        <div class="journey-detail">Patient leaves with no printout. Next steps are self-directed.</div>
+                    </div>
+                    <div class="journey-step">
+                        <div class="journey-emoji">😰</div>
+                        <div class="journey-label">Weeks of Waiting</div>
+                        <div class="journey-detail">No call. Each cycle increases risk of abandoning care.</div>
+                    </div>
+                    <div class="journey-step">
+                        <div class="journey-emoji">😮‍💨</div>
+                        <div class="journey-label">Relief</div>
+                        <div class="journey-detail">Call comes — if patient happens to be available.</div>
+                    </div>
+                    <div class="journey-step">
+                        <div class="journey-emoji">💪</div>
+                        <div class="journey-label">Resilience</div>
+                        <div class="journey-detail">Appointment is weeks or months away. "I'm determined."</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RECOMMENDATIONS -->
+        <div class="case-section">
+            <h2>Opportunities for Care AXL</h2>
+            <p>
+                The research surfaced specific opportunities where in-home care can differentiate 
+                itself from the clinical experience — and specific concerns that must be addressed 
+                to earn patient trust.
+            </p>
+
+            <table class="findings-table">
+                <thead>
+                    <tr>
+                        <th>Opportunity</th>
+                        <th>Why It Matters</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Feels more personal</td>
+                        <td>Patients find the humanity of in-home care appealing. One Skeptic contrasted it with a "robotic" kiosk experience at a bloodwork lab.</td>
+                    </tr>
+                    <tr>
+                        <td>Integrate familiar tools</td>
+                        <td>Patients expect ZocDoc, Healthgrades, and MyChart. Meeting them where they already are reduces friction.</td>
+                    </tr>
+                    <tr>
+                        <td>Cross-provider coordination</td>
+                        <td>Personalize engagement by integrating with all of the patient's care providers — a universal concern.</td>
+                    </tr>
+                    <tr>
+                        <td>Eliminate the waiting room</td>
+                        <td>Patients expressed genuine joy at the thought of skipping hours of waiting despite arriving on time.</td>
+                    </tr>
+                    <tr>
+                        <td>Relaxed pacing</td>
+                        <td>One participant began using an in-home service after the interview and reported: "They had time to explain everything — not rushed like in the office."</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- NEXT STEPS -->
+        <div class="case-section">
+            <h2>Recommended Next Steps</h2>
+            <p>
+                This exploratory study opens the door to deeper investigation. My recommendations 
+                to Care AXL for continued research:
+            </p>
+            <p>
+                <strong>Recruit participants actively engaged in home healthcare services</strong> 
+                to validate and extend these exploratory findings with people who have firsthand experience.
+            </p>
+            <p>
+                <strong>Conduct in-context ethnography</strong> observing how the home healthcare 
+                experience happens in real time, supplemented with a patient diary study to capture 
+                the emotional arc over multiple visits.
+            </p>
+            <p>
+                <strong>Run a definition study on trust itself</strong> — discover how people define 
+                trust to better understand the foundation these findings rest on. Early leads: some 
+                patients may experience "stranger danger" fear of inviting practitioners into their 
+                home, and a sense of having to "host" — organizing the space, offering coffee.
+            </p>
+        </div>
+
+        <!-- REFLECTION -->
+        <div class="case-section">
+            <h2>Reflection</h2>
+            <p>
+                Working as a solo researcher with no budget forced me to be deliberate about 
+                every decision — from protocol structure to how I used recording technology to 
+                replace a note-taker. The constraint of friends-and-family recruitment actually 
+                surfaced something valuable: participants were comfortable enough to share deeply 
+                personal healthcare stories that might not have emerged with strangers in a 
+                formal setting.
+            </p>
+            <p>
+                The dyad format, which was initially a scheduling accommodation, turned out to 
+                produce some of the richest data — participants built on each other's responses 
+                and challenged each other's assumptions in real time.
+            </p>
+
+            <div class="callout">
+                <p>
+                    <strong>What I'd do differently:</strong> I would push harder for in-context 
+                    interviews conducted in participants' homes. The remote format lost the immersive 
+                    depth of experiencing firsthand where patient care happens. I would also advocate 
+                    for at least one observer or synchronous note-taker — real-time insights surface 
+                    differently than what you find reviewing transcripts after the fact.
+                </p>
+            </div>
+        </div>
+
+        <!-- ARTIFACTS NOTE -->
+        <div class="case-section">
+            <h2>Research Artifacts</h2>
+            <p>
+                The full protocol — including informed consent script, three-topic discussion guide, 
+                opening and closing procedures, card sorting activity design, project schedule, 
+                and budget documentation — is available on request.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- NEXT CASE STUDY -->
+    <div class="next-case">
+        <p class="section-label">Up Next</p>
+        <a href="#">Mapping a Wicked Problem: Substance Use Disorder →</a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 Elle Troeger. Built with care.</p>
+    </footer>
+
+</body>
+</html>
